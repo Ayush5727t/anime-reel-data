@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reel Embedding Space</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <p class="eyebrow">Embedding Explorer</p>
+          <h1>Anime Semantic Space v2</h1>
+        </div>
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search anime title, synopsis, or genre"
+            autocomplete="off"
+          />
+          <button id="clearSearch" type="button">Clear</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="canvas-panel">
+          <canvas id="spaceCanvas" aria-label="3D embedding canvas"></canvas>
+          <div id="tooltip" class="tooltip hidden"></div>
+          <div class="hud">
+            <p id="statsText">Loading data...</p>
+            <p id="hintText">Drag to orbit, scroll to zoom, click a point for details.</p>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="panel-card">
+            <h2>Search Results</h2>
+            <ul id="resultsList" class="results-list"></ul>
+          </section>
+          <section class="panel-card details-card">
+            <h2>Selection</h2>
+            <div id="detailsRoot" class="details-empty">Select a point to inspect metadata.</div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script>
+      window.__spaceBooted = false;
+      window.setTimeout(() => {
+        if (window.__spaceBooted) return;
+        const statsText = document.getElementById("statsText");
+        if (!statsText) return;
+        statsText.textContent =
+          "Startup stalled. Usually this means CDN imports were blocked or the app was opened without a local HTTP server.";
+      }, 4500);
+    </script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

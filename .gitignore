@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.pandaenv/
+
+# Byte-compiled / cache
+.python-version
+.pytest_cache/
+.mypy_cache/
+__pypackages__/
+
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Jupyter
+.ipynb_checkpoints
+
+# Coverage / testing
+.coverage
+coverage.xml
+
+# Databases
+*.sqlite3
+*.db
